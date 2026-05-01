@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Messages — Company Name</title><link rel="stylesheet" href="dashboard.css"></head>
+<body>
+<div class="app" id="app"></div>
+<script src="shared.js"></script>
+<script>
+document.getElementById('app').innerHTML = renderSidebar('messages') + `<main class="main">
+  ${renderTopbar('Messages')}
+  <div class="page-content">
+    <div class="page-header"><div><h2>Messages</h2><p>5 unread conversations</p></div></div>
+    <div class="messages-layout">
+      <div class="msg-list">
+        <div class="msg-list-header">All Conversations (12)</div>
+        <div class="msg-item active"><div class="msg-ava">BE</div><div class="msg-preview"><div class="msg-name">Blessing Eze <span class="mtime">2h ago</span></div><div class="msg-text">Hi, I'm interested in the Maitama duplex...</div></div><div class="msg-unread"></div></div>
+        <div class="msg-item"><div class="msg-ava" style="background:linear-gradient(135deg,#1a3a5a,#2a5a7a)">KA</div><div class="msg-preview"><div class="msg-name">Kunle Adeyemi <span class="mtime">5h ago</span></div><div class="msg-text">Is the Wuse 2 apartment still available?</div></div><div class="msg-unread"></div></div>
+        <div class="msg-item"><div class="msg-ava" style="background:linear-gradient(135deg,#2a1a3a,#4a2a5a)">FI</div><div class="msg-preview"><div class="msg-name">Fatima Ibrahim <span class="mtime">Yesterday</span></div><div class="msg-text">Thanks for the quick response. I'll book...</div></div></div>
+        <div class="msg-item"><div class="msg-ava" style="background:linear-gradient(135deg,#1a3a1a,#2a5a2a)">CO</div><div class="msg-preview"><div class="msg-name">Chidi Okafor <span class="mtime">2 days ago</span></div><div class="msg-text">When can I see the property?</div></div><div class="msg-unread"></div></div>
+        <div class="msg-item"><div class="msg-ava" style="background:linear-gradient(135deg,#3a1a1a,#5a2a2a)">MU</div><div class="msg-preview"><div class="msg-name">Musa Umar <span class="mtime">3 days ago</span></div><div class="msg-text">Are there documents available for the land?</div></div></div>
+        <div class="msg-item"><div class="msg-ava" style="background:linear-gradient(135deg,#2a2a1a,#4a4a2a)">AN</div><div class="msg-preview"><div class="msg-name">Amaka Nwosu <span class="mtime">4 days ago</span></div><div class="msg-text">The price is negotiable right?</div></div><div class="msg-unread"></div></div>
+      </div>
+      <div class="msg-chat" style="display:flex;flex-direction:column">
+        <div class="chat-header">
+          <div class="msg-ava">BE</div>
+          <div><div style="font-size:14px;font-weight:500">Blessing Eze</div><div class="chat-prop">Re: 4-Bed Detached Duplex, Maitama · Online now</div></div>
+          <div style="margin-left:auto;display:flex;gap:8px"><button class="btn-outline" style="font-size:12px">📅 Book Inspection</button><button class="btn-outline" style="font-size:12px">📞 Call</button></div>
+        </div>
+        <div class="chat-messages">
+          <div class="chat-msg recv"><div class="chat-bubble">Hello! I saw your listing for the 4-bedroom duplex in Maitama. Is it still available?</div><div class="chat-time">10:22 AM</div></div>
+          <div class="chat-msg sent"><div class="chat-bubble">Yes, it's still available! The property is in excellent condition and ready for immediate inspection.</div><div class="chat-time">10:45 AM</div></div>
+          <div class="chat-msg recv"><div class="chat-bubble">That's great. Is the price negotiable? And is a BQ included?</div><div class="chat-time">11:02 AM</div></div>
+          <div class="chat-msg sent"><div class="chat-bubble">The price is slightly negotiable for a serious buyer. Yes, it comes with a fully finished BQ, 40kVA generator, and swimming pool.</div><div class="chat-time">11:18 AM</div></div>
+          <div class="chat-msg recv"><div class="chat-bubble">Excellent! I'm interested in the Maitama duplex — can we schedule an inspection this weekend?</div><div class="chat-time">2 hours ago</div></div>
+        </div>
+        <div class="chat-input-bar"><input type="text" placeholder="Type a message..."><button class="btn-primary" style="padding:9px 18px">Send ↗</button></div>
+      </div>
+    </div>
+  </div>
+</main>`;
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>My Account — Company Name</title><link rel="stylesheet" href="dashboard.css"></head>
+<body>
+<div class="app" id="app"></div>
+<script src="shared.js"></script>
+<script>
+document.getElementById('app').innerHTML = renderSidebar('account') + `<main class="main">
+  ${renderTopbar('My Account')}
+  <div class="page-content">
+    <div class="page-header"><div><h2>My Account</h2><p>Manage your profile and account details</p></div><button class="btn-primary">Save Changes</button></div>
+    <div class="account-grid">
+      <div>
+        <div class="profile-card" style="margin-bottom:20px">
+          <div class="profile-ava">AO<div class="ava-badge">📷</div></div>
+          <div class="profile-name">Adewale Okonkwo</div>
+          <div class="profile-role">Property Owner · Member since Jan 2024</div>
+          <div class="profile-badges">
+            <span class="pbadge" style="background:var(--gold-pale2);color:var(--gold)">✓ Verified Owner</span>
+            <span class="pbadge" style="background:var(--green-bg);color:var(--green)">⭐ Top Seller</span>
+            <span class="pbadge" style="background:var(--blue-bg);color:var(--blue)">📅 Monthly Plan</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="form-section-title" style="margin-bottom:14px">Personal Information</div>
+          <div class="form-grid" style="margin-bottom:0">
+            <div class="form-group"><label>First Name</label><input type="text" value="Adewale"></div>
+            <div class="form-group"><label>Last Name</label><input type="text" value="Okonkwo"></div>
+            <div class="form-group"><label>Email</label><input type="email" value="adewale@example.com"></div>
+            <div class="form-group"><label>Phone</label><input type="tel" value="+234 803 123 4567"></div>
+            <div class="form-group"><label>State</label><select><option selected>Abuja FCT</option><option>Lagos</option><option>Rivers</option></select></div>
+            <div class="form-group"><label>Role</label><select><option selected>Property Owner / Landlord</option><option>Real Estate Agent</option><option>Developer</option></select></div>
+            <div class="form-group full"><label>Bio</label><textarea style="min-height:70px">Property owner and real estate investor based in Abuja, Nigeria. I manage residential and commercial properties across the FCT.</textarea></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:20px">
+          <div class="form-section-title" style="margin-bottom:14px">Account Security</div>
+          <div class="form-group" style="margin-bottom:14px"><label>Current Password</label><input type="password" placeholder="••••••••"></div>
+          <div class="form-group" style="margin-bottom:14px"><label>New Password</label><input type="password" placeholder="Min. 8 characters"></div>
+          <div class="form-group" style="margin-bottom:16px"><label>Confirm New Password</label><input type="password" placeholder="Confirm new password"></div>
+          <button class="btn-primary" style="width:100%">Update Password</button>
+        </div>
+        <div class="card">
+          <div class="form-section-title" style="margin-bottom:14px">Account Stats</div>
+          <div class="quick-stat"><div class="qs-icon" style="background:var(--gold-pale2)">🏠</div><div class="qs-info"><div class="qs-label">Total Listings Created</div><div class="qs-val">8</div></div></div>
+          <div class="quick-stat"><div class="qs-icon" style="background:var(--green-bg)">✅</div><div class="qs-info"><div class="qs-label">Properties Sold / Let</div><div class="qs-val">2</div></div></div>
+          <div class="quick-stat"><div class="qs-icon" style="background:var(--blue-bg)">💬</div><div class="qs-info"><div class="qs-label">Messages Sent</div><div class="qs-val">64</div></div></div>
+          <div class="quick-stat"><div class="qs-icon" style="background:var(--amber-bg)">📅</div><div class="qs-info"><div class="qs-label">Member Since</div><div class="qs-val">Jan 2024</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>`;
+</script>
+</body>
+</html>

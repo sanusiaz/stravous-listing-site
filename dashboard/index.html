@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Company Name</title>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sb-brand">
+      <div class="brand-icon">C</div>
+      <div class="brand-name">Company Name<span>Property Platform</span></div>
+    </div>
+    <div class="sb-user">
+      <div class="user-ava">AO</div>
+      <div class="user-meta"><div class="user-name">Adewale Okonkwo</div><div class="user-role">Property Owner · Abuja</div></div>
+      <div class="user-chevron">›</div>
+    </div>
+    <div class="sb-plan-tag">
+      <div class="pt-dot"></div>
+      <div class="pt-info"><div class="pt-label">Monthly Plan</div><div class="pt-sub">12 days remaining</div></div>
+      <a href="subscription.html" class="pt-upgrade">Upgrade ↗</a>
+    </div>
+    <nav class="sb-nav">
+      <div class="nav-section-label">Overview</div>
+      <a href="index.html" class="nav-item active"><span class="ni">📊</span> Dashboard</a>
+      <a href="analytics.html" class="nav-item"><span class="ni">📈</span> Analytics</a>
+      <a href="notifications.html" class="nav-item"><span class="ni">🔔</span> Notifications <span class="nav-badge">3</span></a>
+      <div class="nav-section-label">My Listings</div>
+      <a href="add-listing.html" class="nav-item"><span class="ni">➕</span> Add New Listing</a>
+      <a href="properties.html" class="nav-item"><span class="ni">🏠</span> My Properties</a>
+      <a href="saved.html" class="nav-item"><span class="ni">❤️</span> Saved Listings</a>
+      <a href="documents.html" class="nav-item"><span class="ni">📁</span> Documents</a>
+      <div class="nav-section-label">Activity</div>
+      <a href="messages.html" class="nav-item"><span class="ni">💬</span> Messages <span class="nav-badge">5</span></a>
+      <a href="inspections.html" class="nav-item"><span class="ni">📅</span> Inspections</a>
+      <div class="nav-section-label">Billing</div>
+      <a href="subscription.html" class="nav-item"><span class="ni">⭐</span> Subscription Plan</a>
+      <a href="payment.html" class="nav-item"><span class="ni">💳</span> Payment Info</a>
+      <a href="invoices.html" class="nav-item"><span class="ni">🧾</span> Invoices</a>
+      <div class="nav-section-label">Account</div>
+      <a href="account.html" class="nav-item"><span class="ni">👤</span> My Account</a>
+      <a href="settings.html" class="nav-item"><span class="ni">⚙️</span> Settings</a>
+    </nav>
+    <div class="sb-footer">
+      <a href="../index.html" class="signout-btn"><span class="ni">🚪</span> Sign Out</a>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+  <main class="main">
+    <div class="topbar">
+      <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+      <div class="topbar-title">Dashboard</div>
+      <div class="topbar-search"><span style="color:var(--text3);font-size:14px">🔍</span><input type="text" placeholder="Search properties, messages..."></div>
+      <div class="topbar-actions">
+        <button class="icon-btn" onclick="location.href='notifications.html'">🔔<span class="notif-dot"></span></button>
+        <button class="icon-btn" onclick="location.href='messages.html'">💬</button>
+        <a href="add-listing.html" class="btn-primary">＋ Add Listing</a>
+      </div>
+    </div>
+
+    <div class="page-content">
+      <!-- Plan Banner -->
+      <div class="plan-banner">
+        <div class="pb-info"><h4>Monthly Plan — Active ✅</h4><p>Unlimited listings · Analytics · Featured badges · Auto-renews Apr 23, 2025</p></div>
+        <div class="pb-countdown">
+          <div class="pb-days"><div class="pd-num">12</div><div class="pd-label">days left</div></div>
+          <span>remaining on<br>current billing cycle</span>
+        </div>
+        <div class="pb-actions">
+          <a href="subscription.html" class="btn-outline" style="color:rgba(255,255,255,0.7);border-color:rgba(255,255,255,0.2)">Manage Plan</a>
+          <a href="subscription.html" class="btn-primary">Upgrade →</a>
+        </div>
+      </div>
+
+      <!-- Metrics -->
+      <div class="metrics-grid">
+        <div class="metric-card"><div class="metric-top"><div class="metric-icon" style="background:var(--gold-pale2)">🏠</div><div class="metric-trend up">↑ 2 this month</div></div><div class="metric-label">Total Listings</div><div class="metric-val">8</div></div>
+        <div class="metric-card"><div class="metric-top"><div class="metric-icon" style="background:var(--blue-bg)">👁</div><div class="metric-trend up">↑ 18%</div></div><div class="metric-label">Total Views</div><div class="metric-val">3,241</div></div>
+        <div class="metric-card"><div class="metric-top"><div class="metric-icon" style="background:var(--green-bg)">💬</div><div class="metric-trend up">↑ 12 new</div></div><div class="metric-label">Inquiries</div><div class="metric-val">47</div></div>
+        <div class="metric-card"><div class="metric-top"><div class="metric-icon" style="background:var(--red-bg)">❤️</div><div class="metric-trend up">↑ 34</div></div><div class="metric-label">Saved by Others</div><div class="metric-val">186</div></div>
+      </div>
+
+      <div class="grid-3-1">
+        <!-- Views Chart -->
+        <div class="card">
+          <div class="card-header"><h3>Listing Performance — Last 30 Days</h3>
+            <select style="padding:4px 10px;border:1px solid var(--border2);border-radius:6px;font-size:12px;background:var(--bg);color:var(--text2);font-family:inherit;outline:none"><option>Last 30 Days</option><option>Last 7 Days</option><option>Last 90 Days</option></select>
+          </div>
+          <div class="chart-wrap" id="main-chart"></div>
+          <div id="main-chart-labels" style="display:flex;gap:6px;margin-top:4px"></div>
+          <div class="chart-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div> Views</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--blue)"></div> Inquiries</div>
+          </div>
+        </div>
+        <!-- Quick Stats -->
+        <div class="card">
+          <div class="card-header"><h3>This Week</h3></div>
+          <div class="quick-stat"><div class="qs-icon" style="background:var(--gold-pale2)">👁</div><div class="qs-info"><div class="qs-label">Listing Views</div><div class="qs-val">487</div></div><div class="qs-change up" style="color:var(--green)">↑ 23%</div></div>
+          <div class="quick-stat"><div class="qs-icon" style="background:var(--green-bg)">💬</div><div class="qs-info"><div class="qs-label">New Inquiries</div><div class="qs-val">12</div></div><div class="qs-change up" style="color:var(--green)">↑ 4</div></div>
+          <div class="quick-stat"><div class="qs-icon" style="background:var(--blue-bg)">📅</div><div class="qs-info"><div class="qs-label">Inspections</div><div class="qs-val">3</div></div><div class="qs-change" style="color:var(--text3)">→ same</div></div>
+          <div class="quick-stat"><div class="qs-icon" style="background:var(--red-bg)">❤️</div><div class="qs-info"><div class="qs-label">New Saves</div><div class="qs-val">28</div></div><div class="qs-change up" style="color:var(--green)">↑ 11</div></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Active Listings -->
+        <div class="card">
+          <div class="card-header"><h3>My Active Listings</h3><a href="properties.html">View All →</a></div>
+          <div class="listing-row"><div class="listing-thumb">🏙️</div><div class="listing-info"><div class="li-title">4-Bed Detached Duplex, Maitama</div><div class="li-sub">📍 Abuja FCT · 846 views · 14 inquiries</div></div><div class="listing-meta"><div class="listing-price">₦185M</div><div class="status-pill sp-active">Active</div></div></div>
+          <div class="listing-row"><div class="listing-thumb">🏢</div><div class="listing-info"><div class="li-title">3-Bed Apartment, Wuse 2</div><div class="li-sub">📍 Abuja FCT · 421 views · 8 inquiries</div></div><div class="listing-meta"><div class="listing-price">₦4.5M/yr</div><div class="status-pill sp-active">Active</div></div></div>
+          <div class="listing-row"><div class="listing-thumb">🏗️</div><div class="listing-info"><div class="li-title">Office Space, CBD Abuja</div><div class="li-sub">📍 Abuja FCT · 203 views · 5 inquiries</div></div><div class="listing-meta"><div class="listing-price">₦12M/yr</div><div class="status-pill sp-pending">Pending</div></div></div>
+          <div class="listing-row"><div class="listing-thumb">🏘️</div><div class="listing-info"><div class="li-title">2-Bed Bungalow, Gwarimpa</div><div class="li-sub">📍 Abuja FCT · 178 views · 3 inquiries</div></div><div class="listing-meta"><div class="listing-price">₦35M</div><div class="status-pill sp-sold">Sold</div></div></div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="card">
+          <div class="card-header"><h3>Recent Activity</h3></div>
+          <div class="activity-row"><div class="act-icon" style="background:var(--blue-bg)">💬</div><div class="act-body"><div class="act-text"><strong>New message</strong> from Blessing Eze about your Maitama duplex</div><div class="act-time">2 hours ago</div></div></div>
+          <div class="activity-row"><div class="act-icon" style="background:var(--gold-pale2)">📅</div><div class="act-body"><div class="act-text"><strong>Inspection booked</strong> for 4-Bed Duplex on Sat, Apr 12 at 11:00am</div><div class="act-time">5 hours ago</div></div></div>
+          <div class="activity-row"><div class="act-icon" style="background:var(--red-bg)">❤️</div><div class="act-body"><div class="act-text">Your <strong>Wuse 2 Apartment</strong> was saved by 4 new users</div><div class="act-time">Yesterday</div></div></div>
+          <div class="activity-row"><div class="act-icon" style="background:var(--blue-bg)">👁</div><div class="act-body"><div class="act-text">Your listings received <strong>127 views</strong> in the last 24 hours</div><div class="act-time">Yesterday</div></div></div>
+          <div class="activity-row"><div class="act-icon" style="background:var(--green-bg)">✅</div><div class="act-body"><div class="act-text">Your <strong>Office Space listing</strong> was approved by the team</div><div class="act-time">2 days ago</div></div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+// Build chart
+(function(){
+  const vd=[42,68,55,89,71,48,76,62,85,93,74,55,80,92,88,76,63,70,84,77,69,81,75,90,85,72,68,79,88,95];
+  const id=[3,5,4,8,6,3,7,4,6,9,5,4,7,8,7,5,4,6,7,5,4,6,5,8,7,5,4,6,7,9];
+  const w=document.getElementById('main-chart'),lw=document.getElementById('main-chart-labels');
+  if(!w)return;const mx=Math.max(...vd);
+  vd.forEach((v,i)=>{const g=document.createElement('div');g.className='bar-group';g.style.position='relative';
+    const b=document.createElement('div');b.className='bar';b.style.height=Math.round((v/mx)*130)+'px';b.title=`Day ${i+1}: ${v} views`;g.appendChild(b);
+    const bi=document.createElement('div');bi.className='bar secondary';bi.style.height=Math.round((id[i]/Math.max(...id))*60)+'px';bi.style.position='absolute';bi.style.bottom='0';bi.style.width='40%';bi.style.left='5%';bi.style.opacity='0.7';g.appendChild(bi);
+    w.appendChild(g);
+    if(lw){const l=document.createElement('div');l.className='bar-label';l.style.flex='1';l.style.textAlign='center';l.textContent=(i+1)%5===0?`${i+1}`:'';lw.appendChild(l);}
+  });
+})();
+
+// Mobile sidebar toggle
+function toggleSidebar() {
+  document.querySelector('.sidebar').classList.toggle('open');
+  document.querySelector('.sidebar-overlay').classList.toggle('show');
+}
+</script>
+</body>
+</html>

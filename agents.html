@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Agents — Company Name</title>
+<meta name="description" content="Browse verified real estate agents across Nigeria. Find trusted agents in Abuja, Lagos, Port Harcourt and more.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#C8973A;--gold-light:#E8B85A;--dark:#0E0E1A;--bg:#F4F3EF;--surface:#FFFFFF;--border:rgba(0,0,0,.07);--border2:rgba(0,0,0,.12);--text:#1A1A2E;--text2:#5A5A72;--text3:#9696A8;--green:#16A34A;--blue:#2563EB;--shadow:0 4px 20px rgba(0,0,0,.08);--shadow-lg:0 8px 32px rgba(0,0,0,.12);--radius:16px;--font-body:'Inter',sans-serif;--font-heading:'Playfair Display',serif}
+body{font-family:var(--font-body);color:var(--text);background:var(--bg);line-height:1.6;font-size:15px}
+.site-header{background:rgba(14,14,26,.97);backdrop-filter:blur(16px);border-bottom:1px solid rgba(200,151,58,.15);position:sticky;top:0;z-index:1000}
+.header-inner{max-width:1280px;margin:0 auto;padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-family:var(--font-heading);font-size:22px;font-weight:600;color:#fff;text-decoration:none}.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{color:rgba(255,255,255,.7);font-size:14px;font-weight:500;text-decoration:none;transition:color .2s}.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.nav-links a.active::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:var(--gold);border-radius:2px}
+.nav-links a{position:relative}
+.header-cta{display:flex;gap:12px;align-items:center}
+.btn-outline-h{padding:9px 22px;border:1px solid rgba(200,151,58,.5);border-radius:10px;color:var(--gold);background:none;font-size:14px;font-weight:500;cursor:pointer;font-family:var(--font-body);text-decoration:none;transition:all .2s}.btn-outline-h:hover{background:rgba(200,151,58,.1)}
+.btn-solid-h{padding:9px 22px;border:none;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--dark);font-size:14px;font-weight:600;cursor:pointer;font-family:var(--font-body);text-decoration:none;transition:opacity .2s}.btn-solid-h:hover{opacity:.9}
+
+/* PAGE HERO */
+.page-hero{background:linear-gradient(135deg,#0a0a16,#0E0E1A,#1A2040);padding:60px 40px;text-align:center;position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 80%,rgba(200,151,58,.1),transparent 60%)}
+.page-hero h1{font-family:var(--font-heading);font-size:42px;font-weight:600;color:#fff;margin-bottom:12px;position:relative}
+.page-hero p{color:rgba(255,255,255,.55);font-size:17px;max-width:520px;margin:0 auto;position:relative}
+
+/* FILTERS */
+.agents-toolbar{max-width:1200px;margin:0 auto;padding:28px 40px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.agents-toolbar input{flex:1;min-width:220px;padding:12px 18px;border:1px solid var(--border2);border-radius:12px;background:var(--surface);font-size:14px;color:var(--text);outline:none;font-family:var(--font-body);transition:border .2s}
+.agents-toolbar input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,151,58,.08)}
+.agents-toolbar select{padding:12px 16px;border:1px solid var(--border2);border-radius:12px;background:var(--surface);font-size:14px;color:var(--text);outline:none;font-family:var(--font-body)}
+.btn-search{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--dark);border:none;padding:12px 28px;border-radius:12px;font-weight:600;font-size:14px;cursor:pointer;font-family:var(--font-body);transition:opacity .2s}.btn-search:hover{opacity:.9}
+.results-info{max-width:1200px;margin:0 auto;padding:0 40px 8px;font-size:14px;color:var(--text3);font-weight:500}
+
+/* AGENT GRID */
+.agents-section{max-width:1200px;margin:0 auto;padding:0 40px 60px}
+.agents-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
+.agent-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px;text-align:center;box-shadow:var(--shadow);transition:all .3s;cursor:pointer}
+.agent-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+.agent-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-light));display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:var(--dark);margin:0 auto 16px;position:relative}
+.agent-avatar .verified-badge{position:absolute;bottom:2px;right:2px;width:22px;height:22px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;border:2px solid var(--surface)}
+.agent-name{font-family:var(--font-heading);font-size:18px;font-weight:600;margin-bottom:4px}
+.agent-spec{font-size:13px;color:var(--gold);font-weight:600;margin-bottom:6px}
+.agent-location{font-size:13px;color:var(--text3);margin-bottom:14px}
+.agent-stats-row{display:flex;justify-content:center;gap:24px;margin-bottom:18px;padding:12px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.agent-stat{text-align:center}
+.agent-stat .val{font-family:var(--font-heading);font-size:18px;font-weight:600;color:var(--text)}
+.agent-stat .lbl{font-size:11px;color:var(--text3);margin-top:2px;text-transform:uppercase;letter-spacing:.04em}
+.agent-rating{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:18px;font-size:14px}
+.agent-rating .stars{color:var(--gold);letter-spacing:2px}
+.agent-rating .score{font-weight:600}
+.agent-rating .reviews{color:var(--text3);font-size:13px}
+.agent-btns{display:flex;gap:10px}
+.agent-btns button{flex:1;padding:10px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font-body);transition:all .2s}
+.btn-agent-primary{border:none;background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--dark)}.btn-agent-primary:hover{opacity:.9}
+.btn-agent-outline{border:1px solid var(--border2);background:transparent;color:var(--text2)}.btn-agent-outline:hover{border-color:var(--gold);color:var(--gold)}
+
+/* FOOTER */
+.site-footer{background:#08081a;padding:60px 40px 30px;border-top:1px solid rgba(255,255,255,.06)}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:40px}
+.footer-brand .logo{font-size:20px;margin-bottom:14px;display:block}
+.footer-brand p{font-size:14px;color:rgba(255,255,255,.45);line-height:1.7}
+.footer-col h5{font-family:var(--font-heading);font-size:15px;font-weight:600;color:rgba(255,255,255,.85);margin-bottom:18px}
+.footer-col a{display:block;font-size:14px;color:rgba(255,255,255,.4);margin-bottom:10px;text-decoration:none;transition:color .2s}.footer-col a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:24px;display:flex;justify-content:space-between;align-items:center}
+.footer-bottom p{font-size:13px;color:rgba(255,255,255,.3)}
+
+/* MOBILE MENU */
+.mobile-toggle{display:none;background:none;border:1px solid rgba(200,151,58,.4);padding:6px 10px;border-radius:8px;font-size:20px;cursor:pointer;color:var(--gold)}
+.mobile-nav-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:998}
+.mobile-nav-overlay.show{display:block}
+.nav-links.open{display:flex !important;flex-direction:column;position:fixed;top:72px;left:0;right:0;background:var(--dark);border-top:1px solid rgba(200,151,58,.15);padding:20px;gap:0;z-index:999}
+.nav-links.open li{border-bottom:1px solid rgba(255,255,255,.06)}
+.nav-links.open a{display:block;padding:14px 0;font-size:16px}
+
+@media(max-width:900px){
+  .header-inner{padding:0 20px}
+  .page-hero{padding:40px 20px}
+  .page-hero h1{font-size:30px}
+  .agents-toolbar{padding:20px 16px}
+  .agents-section{padding:0 16px 40px}
+  .agents-grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .nav-links{display:none}
+  .mobile-toggle{display:block}
+  .header-cta .btn-outline-h{display:none}
+  .page-hero h1{font-size:26px}
+  .page-hero p{font-size:15px}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;gap:8px;text-align:center}
+  .agents-toolbar{flex-direction:column}
+  .agents-toolbar input{min-width:100%}
+  .agents-grid{grid-template-columns:1fr}
+  .results-info{padding:0 16px 8px}
+  .site-footer{padding:40px 20px 20px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header"><div class="header-inner">
+  <a href="index.html" class="logo">Company <span>Name</span></a>
+  <nav><ul class="nav-links" id="mainNav"><li><a href="index.html">Home</a></li><li><a href="listings.html">Listings</a></li><li><a href="agents.html" class="active">Agents</a></li><li><a href="property-detail.html">Properties</a></li></ul></nav>
+  <div class="header-cta">
+    <button class="mobile-toggle" onclick="document.getElementById('mainNav').classList.toggle('open');document.getElementById('navOverlay').classList.toggle('show')">☰</button>
+    <a href="login.html" class="btn-outline-h">Sign In</a><a href="register.html" class="btn-solid-h">List Property</a>
+  </div>
+</div></header>
+<div class="mobile-nav-overlay" id="navOverlay" onclick="document.getElementById('mainNav').classList.remove('open');this.classList.remove('show')"></div>
+
+<section class="page-hero">
+  <h1>Find a Trusted Agent</h1>
+  <p>Browse 320+ verified real estate agents across Nigeria. Each agent is vetted and rated by real clients.</p>
+</section>
+
+<div class="agents-toolbar">
+  <input type="text" placeholder="Search agents by name or location..." id="agentSearch" oninput="filterAgents()">
+  <select id="locationFilter" onchange="filterAgents()">
+    <option value="">All Locations</option><option value="Abuja">Abuja</option><option value="Lagos">Lagos</option><option value="Port Harcourt">Port Harcourt</option><option value="Kano">Kano</option>
+  </select>
+  <select id="specFilter" onchange="filterAgents()">
+    <option value="">All Specializations</option><option value="Residential">Residential</option><option value="Commercial">Commercial</option><option value="Land">Land</option><option value="Luxury">Luxury</option>
+  </select>
+  <button class="btn-search" onclick="filterAgents()">Search Agents</button>
+</div>
+<div class="results-info" id="agentCount">Showing 12 agents</div>
+
+<section class="agents-section">
+  <div class="agents-grid" id="agentsGrid"></div>
+</section>
+
+<footer class="site-footer"><div class="footer-inner">
+  <div class="footer-grid">
+    <div class="footer-brand"><a href="index.html" class="logo">Company <span>Name</span></a><p>Nigeria's trusted real estate marketplace. Buy, sell, and rent properties with confidence.</p></div>
+    <div class="footer-col"><h5>Properties</h5><a href="listings.html">Buy</a><a href="listings.html">Rent</a><a href="listings.html">Short Let</a><a href="listings.html">Land</a></div>
+    <div class="footer-col"><h5>Company</h5><a href="#">About Us</a><a href="agents.html">Agents</a><a href="#">Blog</a><a href="#">Contact</a></div>
+    <div class="footer-col"><h5>Support</h5><a href="#">Help Center</a><a href="#">Pricing</a><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></div>
+  </div>
+  <div class="footer-bottom"><p>&copy; 2025 Company Name. All rights reserved.</p><p>Made with ♥ in Nigeria</p></div>
+</div></footer>
+
+<script>
+const agents=[
+  {name:'Adewale Chukwu',initials:'AC',spec:'Luxury Residential',location:'Abuja',deals:124,listings:18,rating:4.9,reviews:87,exp:'5 yrs',bg:'linear-gradient(135deg,#C8973A,#E8B85A)'},
+  {name:'Blessing Okafor',initials:'BO',spec:'Residential Sales',location:'Lagos',deals:96,listings:14,rating:4.8,reviews:62,exp:'4 yrs',bg:'linear-gradient(135deg,#2563EB,#60a5fa)'},
+  {name:'Chisom Ihejirika',initials:'CI',spec:'Commercial Property',location:'Port Harcourt',deals:78,listings:11,rating:4.7,reviews:45,exp:'6 yrs',bg:'linear-gradient(135deg,#16A34A,#4ade80)'},
+  {name:'Fatima Shehu',initials:'FS',spec:'Residential Rentals',location:'Abuja',deals:112,listings:22,rating:4.9,reviews:91,exp:'7 yrs',bg:'linear-gradient(135deg,#9333ea,#c084fc)'},
+  {name:'Kunle Adeyemi',initials:'KA',spec:'Land Sales',location:'Lagos',deals:65,listings:9,rating:4.6,reviews:38,exp:'3 yrs',bg:'linear-gradient(135deg,#dc2626,#f87171)'},
+  {name:'Amaka Nwosu',initials:'AN',spec:'Luxury Residential',location:'Abuja',deals:89,listings:16,rating:4.8,reviews:54,exp:'5 yrs',bg:'linear-gradient(135deg,#0891b2,#67e8f9)'},
+  {name:'Musa Umar',initials:'MU',spec:'Commercial Property',location:'Kano',deals:54,listings:7,rating:4.5,reviews:29,exp:'4 yrs',bg:'linear-gradient(135deg,#ea580c,#fb923c)'},
+  {name:'Ngozi Eze',initials:'NE',spec:'Residential Sales',location:'Lagos',deals:103,listings:19,rating:4.9,reviews:76,exp:'8 yrs',bg:'linear-gradient(135deg,#C8973A,#E8B85A)'},
+  {name:'Ibrahim Hassan',initials:'IH',spec:'Land Sales',location:'Abuja',deals:71,listings:12,rating:4.7,reviews:41,exp:'5 yrs',bg:'linear-gradient(135deg,#7c3aed,#a78bfa)'},
+  {name:'Chidi Okafor',initials:'CO',spec:'Residential Rentals',location:'Port Harcourt',deals:82,listings:13,rating:4.6,reviews:48,exp:'6 yrs',bg:'linear-gradient(135deg,#0d9488,#5eead4)'},
+  {name:'Yemi Alade',initials:'YA',spec:'Luxury Residential',location:'Lagos',deals:145,listings:25,rating:5.0,reviews:112,exp:'10 yrs',bg:'linear-gradient(135deg,#C8973A,#E8B85A)'},
+  {name:'Hauwa Bello',initials:'HB',spec:'Commercial Property',location:'Kano',deals:43,listings:6,rating:4.4,reviews:22,exp:'3 yrs',bg:'linear-gradient(135deg,#e11d48,#fb7185)'},
+];
+
+function renderAgents(list){
+  const grid=document.getElementById('agentsGrid');
+  grid.innerHTML=list.map(a=>`
+    <div class="agent-card">
+      <div class="agent-avatar" style="background:${a.bg}">
+        ${a.initials}
+        <div class="verified-badge">✓</div>
+      </div>
+      <div class="agent-name">${a.name}</div>
+      <div class="agent-spec">${a.spec}</div>
+      <div class="agent-location">📍 ${a.location} · ${a.exp} experience</div>
+      <div class="agent-rating">
+        <span class="stars">★★★★★</span>
+        <span class="score">${a.rating}</span>
+        <span class="reviews">(${a.reviews} reviews)</span>
+      </div>
+      <div class="agent-stats-row">
+        <div class="agent-stat"><div class="val">${a.deals}</div><div class="lbl">Deals</div></div>
+        <div class="agent-stat"><div class="val">${a.listings}</div><div class="lbl">Listings</div></div>
+        <div class="agent-stat"><div class="val">${a.rating}</div><div class="lbl">Rating</div></div>
+      </div>
+      <div class="agent-btns">
+        <button class="btn-agent-primary" onclick="window.location.href='login.html'">Contact Agent</button>
+        <button class="btn-agent-outline" onclick="viewAgentListings('${a.name}')">View Listings</button>
+      </div>
+    </div>`).join('');
+  document.getElementById('agentCount').textContent=`Showing ${list.length} agent${list.length!==1?'s':''}`;
+}
+
+function filterAgents(){
+  const q=document.getElementById('agentSearch').value.toLowerCase().trim();
+  const loc=document.getElementById('locationFilter').value;
+  const spec=document.getElementById('specFilter').value;
+  let filtered=agents;
+  if(q) filtered=filtered.filter(a=>a.name.toLowerCase().includes(q)||a.location.toLowerCase().includes(q)||a.spec.toLowerCase().includes(q));
+  if(loc) filtered=filtered.filter(a=>a.location===loc);
+  if(spec) filtered=filtered.filter(a=>a.spec.toLowerCase().includes(spec.toLowerCase()));
+  renderAgents(filtered);
+}
+
+function viewAgentListings(name){
+  window.location.href='listings.html?agent='+encodeURIComponent(name);
+}
+
+renderAgents(agents);
+</script>
+</body>
+</html>

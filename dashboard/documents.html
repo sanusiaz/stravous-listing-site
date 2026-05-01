@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Documents — Company Name</title><link rel="stylesheet" href="dashboard.css"></head>
+<body>
+<div class="app" id="app"></div>
+<script src="shared.js"></script>
+<script>
+document.getElementById('app').innerHTML = renderSidebar('documents') + `<main class="main">
+  ${renderTopbar('Documents')}
+  <div class="page-content">
+    <div class="page-header"><div><h2>Documents</h2><p>Property documents, agreements & certificates</p></div><button class="btn-primary">+ Upload Document</button></div>
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-header"><h3>Property Documents</h3></div>
+      <div class="doc-row"><div class="doc-icon" style="background:#FEF3C7">📄</div><div class="doc-info"><div class="doc-name">Certificate of Occupancy — Maitama Duplex</div><div class="doc-sub">PDF · 2.4MB · Uploaded Mar 12, 2025</div></div><div class="doc-actions"><button class="act-btn primary">View</button><button class="act-btn">Download</button><button class="act-btn danger">Delete</button></div></div>
+      <div class="doc-row"><div class="doc-icon" style="background:#DBEAFE">📋</div><div class="doc-info"><div class="doc-name">Survey Plan — Maitama Duplex</div><div class="doc-sub">PDF · 1.1MB · Uploaded Mar 12, 2025</div></div><div class="doc-actions"><button class="act-btn primary">View</button><button class="act-btn">Download</button><button class="act-btn danger">Delete</button></div></div>
+      <div class="doc-row"><div class="doc-icon" style="background:#D1FAE5">📃</div><div class="doc-info"><div class="doc-name">Deed of Assignment — Gwarimpa Bungalow</div><div class="doc-sub">PDF · 3.7MB · Uploaded Jan 10, 2025</div></div><div class="doc-actions"><button class="act-btn primary">View</button><button class="act-btn">Download</button><button class="act-btn danger">Delete</button></div></div>
+      <div class="doc-row"><div class="doc-icon" style="background:#FCE7F3">🏢</div><div class="doc-info"><div class="doc-name">Building Approval — Office Space CBD</div><div class="doc-sub">PDF · 0.8MB · Uploaded Apr 2, 2025</div></div><div class="doc-actions"><button class="act-btn primary">View</button><button class="act-btn">Download</button><button class="act-btn danger">Delete</button></div></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><h3>Tenancy Agreements</h3></div>
+      <div class="doc-row"><div class="doc-icon" style="background:#EDE9FE">🤝</div><div class="doc-info"><div class="doc-name">Tenancy Agreement — Wuse 2 Apartment (Fatima Ibrahim)</div><div class="doc-sub">PDF · 1.6MB · Generated Feb 28, 2025 · Expires Feb 27, 2026</div></div><div class="doc-actions"><button class="act-btn primary">View</button><button class="act-btn">Download</button></div></div>
+    </div>
+  </div>
+</main>`;
+</script>
+</body>
+</html>

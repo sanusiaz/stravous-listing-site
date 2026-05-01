@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Analytics — Company Name</title><link rel="stylesheet" href="dashboard.css"></head>
+<body>
+<div class="app" id="app"></div>
+<script src="shared.js"></script>
+<script>
+document.getElementById('app').innerHTML = renderSidebar('analytics') + `<main class="main">
+  ${renderTopbar('Analytics')}
+  <div class="page-content">
+    <div class="page-header">
+      <div><h2>Analytics</h2><p>Performance overview for all your listings</p></div>
+      <select style="padding:9px 14px;border:1px solid var(--border2);border-radius:10px;font-size:13px;background:var(--surface);font-family:inherit;outline:none;color:var(--text)"><option>Last 30 Days</option><option>Last 7 Days</option><option>Last 90 Days</option><option>All Time</option></select>
+    </div>
+    <div class="analytics-grid">
+      <div class="analytic-card"><div class="ac-header"><span class="ac-icon">👁</span><div class="ac-title">Total Views</div></div><div class="ac-num">3,241</div><div class="ac-progress-wrap"><div class="ac-progress" style="width:78%"></div></div><div style="font-size:12px;color:var(--text3);margin-top:6px">78% of monthly target · ↑ 18% vs last period</div></div>
+      <div class="analytic-card"><div class="ac-header"><span class="ac-icon">💬</span><div class="ac-title">Inquiries</div></div><div class="ac-num">47</div><div class="ac-progress-wrap"><div class="ac-progress" style="width:62%"></div></div><div style="font-size:12px;color:var(--text3);margin-top:6px">Conversion rate: 1.45% · ↑ 12 vs last period</div></div>
+      <div class="analytic-card"><div class="ac-header"><span class="ac-icon">❤️</span><div class="ac-title">Saves</div></div><div class="ac-num">186</div><div class="ac-progress-wrap"><div class="ac-progress" style="width:92%"></div></div><div style="font-size:12px;color:var(--text3);margin-top:6px">High interest signal · ↑ 34 this month</div></div>
+      <div class="analytic-card"><div class="ac-header"><span class="ac-icon">📅</span><div class="ac-title">Inspections</div></div><div class="ac-num">11</div><div class="ac-progress-wrap"><div class="ac-progress" style="width:55%"></div></div><div style="font-size:12px;color:var(--text3);margin-top:6px">3 upcoming · 8 completed</div></div>
+      <div class="analytic-card"><div class="ac-header"><span class="ac-icon">⭐</span><div class="ac-title">Avg. Listing Score</div></div><div class="ac-num">8.4/10</div><div class="ac-progress-wrap"><div class="ac-progress" style="width:84%"></div></div><div style="font-size:12px;color:var(--text3);margin-top:6px">Add more photos to improve score</div></div>
+      <div class="analytic-card"><div class="ac-header"><span class="ac-icon">🏆</span><div class="ac-title">Response Rate</div></div><div class="ac-num">94%</div><div class="ac-progress-wrap"><div class="ac-progress" style="width:94%"></div></div><div style="font-size:12px;color:var(--text3);margin-top:6px">Excellent · Avg. reply time: 1.2 hrs</div></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header"><h3>Views by Listing (Last 30 Days)</h3></div>
+        <div class="listing-row"><div class="listing-thumb">🏙️</div><div class="listing-info"><div class="li-title">4-Bed Duplex, Maitama</div><div class="li-sub" style="margin-top:6px"><div style="height:6px;background:var(--bg2);border-radius:4px;overflow:hidden"><div style="width:86%;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));border-radius:4px"></div></div></div></div><div style="font-size:13px;font-weight:600;white-space:nowrap">846</div></div>
+        <div class="listing-row"><div class="listing-thumb">🏢</div><div class="listing-info"><div class="li-title">3-Bed Apartment, Wuse 2</div><div class="li-sub" style="margin-top:6px"><div style="height:6px;background:var(--bg2);border-radius:4px;overflow:hidden"><div style="width:51%;height:100%;background:linear-gradient(90deg,var(--blue),rgba(37,99,235,0.5));border-radius:4px"></div></div></div></div><div style="font-size:13px;font-weight:600;white-space:nowrap">421</div></div>
+        <div class="listing-row"><div class="listing-thumb">🏗️</div><div class="listing-info"><div class="li-title">Office Space, CBD</div><div class="li-sub" style="margin-top:6px"><div style="height:6px;background:var(--bg2);border-radius:4px;overflow:hidden"><div style="width:24%;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));border-radius:4px"></div></div></div></div><div style="font-size:13px;font-weight:600;white-space:nowrap">203</div></div>
+        <div class="listing-row"><div class="listing-thumb">🌿</div><div class="listing-info"><div class="li-title">Land Plot, Karsana</div><div class="li-sub" style="margin-top:6px"><div style="height:6px;background:var(--bg2);border-radius:4px;overflow:hidden"><div style="width:11%;height:100%;background:linear-gradient(90deg,var(--blue),rgba(37,99,235,0.5));border-radius:4px"></div></div></div></div><div style="font-size:13px;font-weight:600;white-space:nowrap">94</div></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>Traffic Sources</h3></div>
+        <div class="quick-stat"><div class="qs-icon" style="background:var(--gold-pale2)">🔍</div><div class="qs-info"><div class="qs-label">Search Results</div><div style="height:5px;background:var(--bg2);border-radius:3px;margin-top:5px;overflow:hidden"><div style="width:62%;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));border-radius:3px"></div></div></div><div class="qs-val" style="white-space:nowrap">62%</div></div>
+        <div class="quick-stat"><div class="qs-icon" style="background:var(--blue-bg)">🏠</div><div class="qs-info"><div class="qs-label">Homepage Featured</div><div style="height:5px;background:var(--bg2);border-radius:3px;margin-top:5px;overflow:hidden"><div style="width:21%;height:100%;background:linear-gradient(90deg,var(--blue),rgba(37,99,235,0.5));border-radius:3px"></div></div></div><div class="qs-val" style="white-space:nowrap">21%</div></div>
+        <div class="quick-stat"><div class="qs-icon" style="background:var(--green-bg)">🔗</div><div class="qs-info"><div class="qs-label">Direct Link</div><div style="height:5px;background:var(--bg2);border-radius:3px;margin-top:5px;overflow:hidden"><div style="width:10%;height:100%;background:linear-gradient(90deg,var(--green),rgba(22,163,74,0.5));border-radius:3px"></div></div></div><div class="qs-val" style="white-space:nowrap">10%</div></div>
+        <div class="quick-stat"><div class="qs-icon" style="background:var(--red-bg)">📱</div><div class="qs-info"><div class="qs-label">Social Media</div><div style="height:5px;background:var(--bg2);border-radius:3px;margin-top:5px;overflow:hidden"><div style="width:7%;height:100%;background:linear-gradient(90deg,var(--red),rgba(220,38,38,0.4));border-radius:3px"></div></div></div><div class="qs-val" style="white-space:nowrap">7%</div></div>
+      </div>
+    </div>
+  </div>
+</main>`;
+</script>
+</body>
+</html>

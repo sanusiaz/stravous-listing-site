@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Property Listings — Company Name</title>
+<meta name="description" content="Browse thousands of verified properties for sale and rent across Nigeria.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#C8973A;--gold-light:#E8B85A;--gold-pale:rgba(200,151,58,.08);--dark:#0E0E1A;--dark2:#16162A;--navy:#1A2040;--bg:#F4F3EF;--surface:#FFFFFF;--border:rgba(0,0,0,.07);--border2:rgba(0,0,0,.12);--text:#1A1A2E;--text2:#5A5A72;--text3:#9696A8;--green:#16A34A;--blue:#2563EB;--shadow:0 4px 20px rgba(0,0,0,.08);--shadow-lg:0 8px 32px rgba(0,0,0,.12);--radius:16px;--font-body:'Inter',sans-serif;--font-heading:'Playfair Display',serif}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--text);background:var(--bg);line-height:1.6;font-size:15px}
+
+/* HEADER */
+.site-header{background:rgba(14,14,26,.97);backdrop-filter:blur(16px);border-bottom:1px solid rgba(200,151,58,.15);position:sticky;top:0;z-index:1000}
+.header-inner{max-width:1280px;margin:0 auto;padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-family:var(--font-heading);font-size:22px;font-weight:600;color:#fff;text-decoration:none}.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{color:rgba(255,255,255,.7);font-size:14px;font-weight:500;text-decoration:none;transition:color .2s;position:relative}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.nav-links a.active::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:var(--gold);border-radius:2px}
+.header-cta{display:flex;gap:12px;align-items:center}
+.btn-outline-h{padding:9px 22px;border:1px solid rgba(200,151,58,.5);border-radius:10px;color:var(--gold);background:none;font-size:14px;font-weight:500;cursor:pointer;font-family:var(--font-body);transition:all .2s;text-decoration:none}.btn-outline-h:hover{background:rgba(200,151,58,.1)}
+.btn-solid-h{padding:9px 22px;border:none;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--dark);font-size:14px;font-weight:600;cursor:pointer;font-family:var(--font-body);transition:opacity .2s;text-decoration:none}.btn-solid-h:hover{opacity:.9}
+
+/* SEARCH BAR */
+.search-bar{background:var(--surface);padding:18px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.search-bar input[type=text]{flex:1;min-width:200px;padding:11px 16px;border:1px solid var(--border2);border-radius:10px;background:var(--bg);font-size:14px;color:var(--text);outline:none;font-family:var(--font-body);transition:border .2s}
+.search-bar input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,151,58,.08)}
+.search-bar select{padding:11px 14px;border:1px solid var(--border2);border-radius:10px;background:var(--bg);font-size:14px;color:var(--text);outline:none;font-family:var(--font-body)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--dark);border:none;padding:11px 24px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;font-family:var(--font-body)}
+
+/* LAYOUT */
+.listing-layout{display:grid;grid-template-columns:280px 1fr;gap:0;min-height:calc(100vh - 160px)}
+
+/* FILTER PANEL */
+.filter-panel{padding:28px 24px;border-right:1px solid var(--border);background:var(--surface);overflow-y:auto}
+.filter-panel h3{font-family:var(--font-heading);font-size:18px;font-weight:600;margin-bottom:24px}
+.filter-group{margin-bottom:22px}
+.filter-group label{font-size:12px;color:var(--text2);display:block;margin-bottom:8px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.filter-group select{width:100%;padding:10px 12px;border:1px solid var(--border2);border-radius:10px;background:var(--bg);font-size:14px;color:var(--text);outline:none;font-family:var(--font-body)}
+.filter-group select:focus{border-color:var(--gold)}
+.checkbox-group{display:flex;flex-direction:column;gap:10px}
+.checkbox-item{display:flex;align-items:center;gap:9px;font-size:14px;cursor:pointer;color:var(--text2)}
+.checkbox-item input{accent-color:var(--gold);width:16px;height:16px}
+.bed-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.bed-btn{padding:7px 14px;border:1px solid var(--border2);border-radius:8px;background:var(--bg);font-size:13px;cursor:pointer;font-family:var(--font-body);color:var(--text2);transition:all .15s}
+.bed-btn.active{border-color:var(--gold);background:rgba(200,151,58,.1);color:var(--gold);font-weight:600}
+.bed-btn:hover:not(.active){border-color:var(--gold);color:var(--gold)}
+.price-range{display:flex;justify-content:space-between;font-size:12px;color:var(--text3);margin-top:6px}
+.btn-apply{width:100%;padding:12px;border-radius:10px;border:none;background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--dark);font-size:14px;font-weight:600;cursor:pointer;font-family:var(--font-body);margin-top:10px;transition:opacity .2s}
+.btn-apply:hover{opacity:.9}
+
+/* LISTING MAIN */
+.listing-main{padding:28px;overflow-y:auto}
+.listing-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px}
+.listing-header h3{font-family:var(--font-heading);font-size:18px;font-weight:600}
+.listing-controls{display:flex;align-items:center;gap:10px}
+.listing-controls select{padding:8px 12px;border:1px solid var(--border2);border-radius:8px;background:var(--bg);font-size:13px;color:var(--text);outline:none;font-family:var(--font-body)}
+.vt-btn{padding:8px 12px;border:1px solid var(--border2);background:transparent;border-radius:8px;cursor:pointer;font-size:13px;color:var(--text2);font-family:var(--font-body);transition:all .15s}
+.vt-btn.active{background:var(--text);color:var(--surface);border-color:var(--text)}
+.vt-btn:hover:not(.active){border-color:var(--gold);color:var(--gold)}
+
+/* PROPERTY CARDS */
+.prop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.prop-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:all .3s;cursor:pointer;box-shadow:var(--shadow);text-decoration:none;color:inherit}
+.prop-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+.prop-img{height:180px;position:relative;overflow:hidden}
+.prop-img-bg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:36px}
+.prop-badge{position:absolute;top:12px;left:12px;padding:5px 12px;border-radius:8px;font-size:12px;font-weight:600}
+.badge-sale{background:rgba(34,197,94,.15);color:var(--green);border:1px solid rgba(34,197,94,.25)}
+.badge-rent{background:rgba(59,130,246,.15);color:var(--blue);border:1px solid rgba(59,130,246,.25)}
+.badge-featured{background:rgba(200,151,58,.15);color:var(--gold);border:1px solid rgba(200,151,58,.25)}
+.prop-save{position:absolute;top:12px;right:12px;width:32px;height:32px;background:rgba(255,255,255,.92);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.1);transition:transform .2s}
+.prop-save:hover{transform:scale(1.1)}
+.prop-body{padding:18px}
+.prop-price{font-family:var(--font-heading);font-size:20px;font-weight:600;color:var(--gold);margin-bottom:4px}
+.prop-title{font-size:14px;font-weight:600;margin-bottom:4px}
+.prop-location{font-size:13px;color:var(--text2);margin-bottom:12px;display:flex;align-items:center;gap:5px}
+.prop-features{display:flex;gap:14px;font-size:13px;color:var(--text2);padding-top:12px;border-top:1px solid var(--border)}
+
+/* FOOTER */
+.site-footer{background:#08081a;padding:60px 40px 30px;border-top:1px solid rgba(255,255,255,.06)}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:40px}
+.footer-brand .logo{font-size:20px;margin-bottom:14px;display:block}
+.footer-brand p{font-size:14px;color:rgba(255,255,255,.45);line-height:1.7}
+.footer-col h5{font-family:var(--font-heading);font-size:15px;font-weight:600;color:rgba(255,255,255,.85);margin-bottom:18px}
+.footer-col a{display:block;font-size:14px;color:rgba(255,255,255,.4);margin-bottom:10px;text-decoration:none;transition:color .2s}
+.footer-col a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:24px;display:flex;justify-content:space-between;align-items:center}
+.footer-bottom p{font-size:13px;color:rgba(255,255,255,.3)}
+
+/* MOBILE MENU */
+.mobile-toggle{display:none;background:none;border:1px solid rgba(200,151,58,.4);padding:6px 10px;border-radius:8px;font-size:20px;cursor:pointer;color:var(--gold)}
+.mobile-nav-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:998}
+.mobile-nav-overlay.show{display:block}
+.nav-links.open{display:flex !important;flex-direction:column;position:fixed;top:72px;left:0;right:0;background:var(--dark);border-top:1px solid rgba(200,151,58,.15);padding:20px;gap:0;z-index:999}
+.nav-links.open li{border-bottom:1px solid rgba(255,255,255,.06)}
+.nav-links.open a{display:block;padding:14px 0;font-size:16px}
+.filter-toggle{display:none;padding:10px 18px;border:1px solid var(--border2);border-radius:10px;background:var(--surface);font-size:14px;font-weight:500;cursor:pointer;font-family:var(--font-body);color:var(--text2);width:100%}
+
+@media(max-width:900px){
+  .header-inner{padding:0 20px}
+  .listing-layout{grid-template-columns:1fr}
+  .filter-panel{border-right:none;border-bottom:1px solid var(--border);display:none}
+  .filter-panel.show{display:block}
+  .filter-toggle{display:block}
+  .listing-main{padding:20px 16px}
+  .search-bar{padding:14px 16px}
+  .search-bar input[type=text]{min-width:100%}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .nav-links{display:none}
+  .mobile-toggle{display:block}
+  .header-cta .btn-outline-h{display:none}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;gap:8px;text-align:center}
+  .listing-header{flex-direction:column;align-items:flex-start}
+  .prop-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">Company <span>Name</span></a>
+    <nav><ul class="nav-links" id="mainNav">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="listings.html" class="active">Listings</a></li>
+      <li><a href="agents.html">Agents</a></li>
+      <li><a href="property-detail.html">Properties</a></li>
+    </ul></nav>
+    <div class="header-cta">
+      <button class="mobile-toggle" onclick="document.getElementById('mainNav').classList.toggle('open');document.getElementById('navOverlay').classList.toggle('show')">☰</button>
+      <a href="login.html" class="btn-outline-h">Sign In</a><a href="register.html" class="btn-solid-h">List Property</a>
+    </div>
+  </div>
+</header>
+<div class="mobile-nav-overlay" id="navOverlay" onclick="document.getElementById('mainNav').classList.remove('open');this.classList.remove('show')"></div>
+
+<div class="search-bar">
+  <input type="text" placeholder="Search by location — Abuja, Lagos, Lekki, Maitama..." id="locationSearch">
+  <select><option>Buy</option><option>Rent</option><option>Short Let</option></select>
+  <select><option>All Types</option><option>Apartment</option><option>Duplex</option><option>Bungalow</option><option>Land</option><option>Office</option></select>
+  <button class="btn-gold" onclick="filterByLocation()">Search</button>
+</div>
+
+<div class="listing-layout">
+  <button class="filter-toggle" onclick="document.querySelector('.filter-panel').classList.toggle('show')" style="margin:16px">☰ Show Filters</button>
+  <div class="filter-panel">
+    <h3>Filters</h3>
+    <div class="filter-group"><label>Property Type</label>
+      <div class="checkbox-group">
+        <label class="checkbox-item"><input type="checkbox" checked> Apartment</label>
+        <label class="checkbox-item"><input type="checkbox"> Duplex</label>
+        <label class="checkbox-item"><input type="checkbox"> Bungalow</label>
+        <label class="checkbox-item"><input type="checkbox"> Land</label>
+        <label class="checkbox-item"><input type="checkbox"> Office Space</label>
+        <label class="checkbox-item"><input type="checkbox"> Shop</label>
+      </div>
+    </div>
+    <div class="filter-group"><label>State</label><select id="stateFilter"><option value="">All States</option><option>Abuja FCT</option><option>Lagos</option><option>Rivers</option><option>Kano</option></select></div>
+    <div class="filter-group"><label>Bedrooms</label>
+      <div class="bed-btns">
+        <button class="bed-btn active" onclick="selectBed(this)">Any</button>
+        <button class="bed-btn" onclick="selectBed(this)">1+</button>
+        <button class="bed-btn" onclick="selectBed(this)">2+</button>
+        <button class="bed-btn" onclick="selectBed(this)">3+</button>
+        <button class="bed-btn" onclick="selectBed(this)">4+</button>
+      </div>
+    </div>
+    <div class="filter-group"><label>Max Price</label><input type="range" min="1000000" max="500000000" value="100000000" style="width:100%;accent-color:var(--gold)"><div class="price-range"><span>₦1M</span><span>₦100M</span></div></div>
+    <div class="filter-group"><label>Amenities</label>
+      <div class="checkbox-group">
+        <label class="checkbox-item"><input type="checkbox" checked> Swimming Pool</label>
+        <label class="checkbox-item"><input type="checkbox"> Gym</label>
+        <label class="checkbox-item"><input type="checkbox"> Generator</label>
+        <label class="checkbox-item"><input type="checkbox"> Borehole</label>
+        <label class="checkbox-item"><input type="checkbox"> Security</label>
+        <label class="checkbox-item"><input type="checkbox"> Elevator</label>
+      </div>
+    </div>
+    <div class="filter-group"><label>Verified Only</label><label class="checkbox-item"><input type="checkbox" checked> Show only verified listings</label></div>
+    <button class="btn-apply" onclick="filterByLocation()">Apply Filters</button>
+  </div>
+
+  <div class="listing-main">
+    <div class="listing-header">
+      <h3 id="resultsCount">1,240 Properties Found</h3>
+      <div class="listing-controls">
+        <select><option>Sort: Newest</option><option>Price: Low to High</option><option>Price: High to Low</option></select>
+        <button class="vt-btn active">⊞ Grid</button><button class="vt-btn">☰ List</button>
+      </div>
+    </div>
+    <div class="prop-grid" id="propertyGrid">
+      <!-- Properties injected by JS -->
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand"><a href="index.html" class="logo">Company <span>Name</span></a><p>Nigeria's trusted real estate marketplace. Buy, sell, and rent properties with confidence.</p></div>
+      <div class="footer-col"><h5>Properties</h5><a href="listings.html">Buy</a><a href="listings.html">Rent</a><a href="listings.html">Short Let</a><a href="listings.html">Land</a></div>
+      <div class="footer-col"><h5>Company</h5><a href="#">About Us</a><a href="agents.html">Agents</a><a href="#">Blog</a><a href="#">Contact</a></div>
+      <div class="footer-col"><h5>Support</h5><a href="#">Help Center</a><a href="#">Pricing</a><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2025 Company Name. All rights reserved.</p><p>Made with ♥ in Nigeria</p></div>
+  </div>
+</footer>
+
+<script>
+const properties = [
+  {title:'4-Bed Detached Duplex',location:'Maitama, Abuja',price:'₦185M',badge:'Featured',badgeClass:'badge-featured',icon:'🏙️',beds:'4',baths:'3',area:'420m²',bg:'linear-gradient(135deg,#1a2a4a,#2a4a8a)'},
+  {title:'3-Bed Apartment',location:'Lekki Phase 1, Lagos',price:'₦3.5M/yr',badge:'For Rent',badgeClass:'badge-rent',icon:'🏢',beds:'3',baths:'2',area:'180m²',bg:'linear-gradient(135deg,#1a3a2a,#2a5a3a)'},
+  {title:'Semi-Detached Bungalow',location:'Jabi, Abuja',price:'₦45M',badge:'For Sale',badgeClass:'badge-sale',icon:'🏘️',beds:'3',baths:'2',area:'210m²',bg:'linear-gradient(135deg,#3a2a1a,#6a4a2a)'},
+  {title:'1,000sqm Land Plot',location:'Karsana, Abuja',price:'₦28M',badge:'For Sale',badgeClass:'badge-sale',icon:'🏗️',beds:'—',baths:'—',area:'1000m²',bg:'linear-gradient(135deg,#2a1a3a,#4a2a6a)'},
+  {title:'2-Bed Serviced Flat',location:'Ikeja GRA, Lagos',price:'₦2.8M/yr',badge:'For Rent',badgeClass:'badge-rent',icon:'🏠',beds:'2',baths:'2',area:'120m²',bg:'linear-gradient(135deg,#1a3a3a,#2a5a5a)'},
+  {title:'5-Bed Mansion w/ Pool',location:'Asokoro, Abuja',price:'₦320M',badge:'Featured',badgeClass:'badge-featured',icon:'🏢',beds:'5',baths:'5',area:'650m²',bg:'linear-gradient(135deg,#3a1a1a,#6a2a2a)'},
+  {title:'3-Bed Terrace House',location:'Wuse 2, Abuja',price:'₦55M',badge:'For Sale',badgeClass:'badge-sale',icon:'🏡',beds:'3',baths:'3',area:'240m²',bg:'linear-gradient(135deg,#1a2a3a,#2a4a5a)'},
+  {title:'Studio Apartment',location:'Victoria Island, Lagos',price:'₦1.8M/yr',badge:'For Rent',badgeClass:'badge-rent',icon:'🏢',beds:'1',baths:'1',area:'55m²',bg:'linear-gradient(135deg,#2a2a1a,#4a4a2a)'},
+  {title:'4-Bed Semi-Detached',location:'Port Harcourt, Rivers',price:'₦65M',badge:'For Sale',badgeClass:'badge-sale',icon:'🏘️',beds:'4',baths:'3',area:'320m²',bg:'linear-gradient(135deg,#1a3a1a,#2a5a2a)'},
+];
+
+function renderProperties(list){
+  const grid=document.getElementById('propertyGrid');
+  grid.innerHTML=list.map(p=>`
+    <a href="property-detail.html" class="prop-card">
+      <div class="prop-img"><div class="prop-img-bg" style="background:${p.bg}">${p.icon}</div><div class="prop-badge ${p.badgeClass}">${p.badge}</div><div class="prop-save">♡</div></div>
+      <div class="prop-body">
+        <div class="prop-price">${p.price}</div>
+        <div class="prop-title">${p.title}</div>
+        <div class="prop-location">📍 ${p.location}</div>
+        <div class="prop-features"><span>🛏 ${p.beds}</span><span>🚿 ${p.baths}</span><span>📐 ${p.area}</span></div>
+      </div>
+    </a>`).join('');
+  document.getElementById('resultsCount').textContent=list.length+' Properties Found';
+}
+
+function filterByLocation(){
+  const q=document.getElementById('locationSearch').value.toLowerCase().trim();
+  const state=document.getElementById('stateFilter').value.toLowerCase();
+  let filtered=properties;
+  if(q) filtered=filtered.filter(p=>p.location.toLowerCase().includes(q)||p.title.toLowerCase().includes(q));
+  if(state) filtered=filtered.filter(p=>p.location.toLowerCase().includes(state.replace(' fct','').toLowerCase()));
+  renderProperties(filtered);
+}
+
+function selectBed(el){document.querySelectorAll('.bed-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active')}
+
+renderProperties(properties);
+</script>
+</body>
+</html>

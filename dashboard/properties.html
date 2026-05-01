@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Properties — Company Name</title>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<div class="app" id="app"></div>
+<script src="shared.js"></script>
+<script>
+document.getElementById('app').innerHTML = renderSidebar('properties') + `<main class="main">
+  ${renderTopbar('My Properties')}
+  <div class="page-content">
+    <div class="page-header">
+      <div><h2>My Properties</h2><p>8 listings total · 5 active · 1 pending · 1 sold · 1 expired</p></div>
+      <div style="display:flex;gap:10px">
+        <button class="btn-outline">Export CSV</button>
+        <a href="add-listing.html" class="btn-primary">＋ Add Listing</a>
+      </div>
+    </div>
+    <div class="filter-bar">
+      <button class="filter-chip active">All (8)</button>
+      <button class="filter-chip">Active (5)</button>
+      <button class="filter-chip">Pending (1)</button>
+      <button class="filter-chip">Sold (1)</button>
+      <button class="filter-chip">Expired (1)</button>
+      <button class="filter-chip">For Sale</button>
+      <button class="filter-chip">For Rent</button>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <table class="prop-table">
+        <thead><tr><th>Property</th><th>Type</th><th>Price</th><th>Views</th><th>Inquiries</th><th>Status</th><th>Listed</th><th>Actions</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:12px"><div class="prop-thumb-sm">🏙️</div><div><div style="font-weight:500;font-size:13px">4-Bed Detached Duplex</div><div style="font-size:11px;color:var(--text3)">Maitama, Abuja FCT</div></div></div></td>
+            <td><span style="font-size:12px;color:var(--text2)">For Sale</span></td>
+            <td><span style="font-weight:600;color:var(--gold)">₦185,000,000</span></td>
+            <td>846</td><td>14</td>
+            <td><span class="status-pill sp-active">Active</span></td>
+            <td><span style="font-size:12px;color:var(--text3)">Mar 12, 2025</span></td>
+            <td><div class="action-btns"><button class="act-btn primary">Edit</button><button class="act-btn">Boost</button><button class="act-btn danger">Delete</button></div></td>
+          </tr>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:12px"><div class="prop-thumb-sm" style="background:linear-gradient(135deg,#1a3a2a,#2a5a3a)">🏢</div><div><div style="font-weight:500;font-size:13px">3-Bed Apartment</div><div style="font-size:11px;color:var(--text3)">Wuse 2, Abuja FCT</div></div></div></td>
+            <td><span style="font-size:12px;color:var(--text2)">For Rent</span></td>
+            <td><span style="font-weight:600;color:var(--gold)">₦4,500,000/yr</span></td>
+            <td>421</td><td>8</td>
+            <td><span class="status-pill sp-active">Active</span></td>
+            <td><span style="font-size:12px;color:var(--text3)">Feb 28, 2025</span></td>
+            <td><div class="action-btns"><button class="act-btn primary">Edit</button><button class="act-btn">Boost</button><button class="act-btn danger">Delete</button></div></td>
+          </tr>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:12px"><div class="prop-thumb-sm" style="background:linear-gradient(135deg,#2a1a3a,#4a2a5a)">🏗️</div><div><div style="font-weight:500;font-size:13px">Office Space, CBD</div><div style="font-size:11px;color:var(--text3)">Central Business District, Abuja</div></div></div></td>
+            <td><span style="font-size:12px;color:var(--text2)">Commercial Rent</span></td>
+            <td><span style="font-weight:600;color:var(--gold)">₦12,000,000/yr</span></td>
+            <td>203</td><td>5</td>
+            <td><span class="status-pill sp-pending">Pending Review</span></td>
+            <td><span style="font-size:12px;color:var(--text3)">Apr 2, 2025</span></td>
+            <td><div class="action-btns"><button class="act-btn primary">Edit</button><button class="act-btn danger">Delete</button></div></td>
+          </tr>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:12px"><div class="prop-thumb-sm" style="background:linear-gradient(135deg,#3a2a1a,#5a3a1a)">🏘️</div><div><div style="font-weight:500;font-size:13px">2-Bed Bungalow</div><div style="font-size:11px;color:var(--text3)">Gwarimpa, Abuja FCT</div></div></div></td>
+            <td><span style="font-size:12px;color:var(--text2)">For Sale</span></td>
+            <td><span style="font-weight:600;color:var(--gold)">₦35,000,000</span></td>
+            <td>178</td><td>3</td>
+            <td><span class="status-pill sp-sold">Sold</span></td>
+            <td><span style="font-size:12px;color:var(--text3)">Jan 10, 2025</span></td>
+            <td><div class="action-btns"><button class="act-btn">Relist</button></div></td>
+          </tr>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:12px"><div class="prop-thumb-sm" style="background:linear-gradient(135deg,#1a2a3a,#2a3a5a)">🌿</div><div><div style="font-weight:500;font-size:13px">1,000sqm Land</div><div style="font-size:11px;color:var(--text3)">Karsana North, Abuja</div></div></div></td>
+            <td><span style="font-size:12px;color:var(--text2)">Land Sale</span></td>
+            <td><span style="font-weight:600;color:var(--gold)">₦28,000,000</span></td>
+            <td>94</td><td>2</td>
+            <td><span class="status-pill sp-expired">Expired</span></td>
+            <td><span style="font-size:12px;color:var(--text3)">Dec 5, 2024</span></td>
+            <td><div class="action-btns"><button class="act-btn primary">Renew</button><button class="act-btn danger">Delete</button></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>`;
+</script>
+</body>
+</html>

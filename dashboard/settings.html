@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Settings — Company Name</title><link rel="stylesheet" href="dashboard.css"></head>
+<body>
+<div class="app" id="app"></div>
+<script src="shared.js"></script>
+<script>
+document.getElementById('app').innerHTML = renderSidebar('settings') + `<main class="main">
+  ${renderTopbar('Settings')}
+  <div class="page-content">
+    <div class="page-header"><div><h2>Settings</h2><p>Customize your experience</p></div><button class="btn-primary">Save Settings</button></div>
+    <div class="settings-grid">
+      <div class="settings-nav">
+        <div class="sn-item active">Notifications</div>
+        <div class="sn-item">Privacy</div>
+        <div class="sn-item">Display</div>
+        <div class="sn-item">Language</div>
+        <div class="sn-item">Integrations</div>
+      </div>
+      <div class="settings-form">
+        <h3 style="font-size:15px;font-weight:500;margin-bottom:4px">Notification Preferences</h3>
+        <p style="font-size:13px;color:var(--text3);margin-bottom:20px">Choose how and when you hear from us.</p>
+        <div class="toggle-row"><div class="toggle-info"><h4>New Message Received</h4><p>Get notified when buyers or tenants send you a message</p></div><button class="toggle on" onclick="this.classList.toggle('on')"></button></div>
+        <div class="toggle-row"><div class="toggle-info"><h4>Inspection Booked</h4><p>Alerts when someone books a property inspection</p></div><button class="toggle on" onclick="this.classList.toggle('on')"></button></div>
+        <div class="toggle-row"><div class="toggle-info"><h4>Listing Views Milestone</h4><p>Notified when listings hit 100, 500, 1000+ views</p></div><button class="toggle on" onclick="this.classList.toggle('on')"></button></div>
+        <div class="toggle-row"><div class="toggle-info"><h4>New Listing Saved</h4><p>When users save any of your listings</p></div><button class="toggle" onclick="this.classList.toggle('on')"></button></div>
+        <div class="toggle-row"><div class="toggle-info"><h4>Listing Approved / Rejected</h4><p>When our team reviews your submitted listing</p></div><button class="toggle on" onclick="this.classList.toggle('on')"></button></div>
+        <div class="toggle-row"><div class="toggle-info"><h4>Billing & Payment Alerts</h4><p>Receipts, renewal reminders, failed payments</p></div><button class="toggle on" onclick="this.classList.toggle('on')"></button></div>
+        <div class="toggle-row"><div class="toggle-info"><h4>Marketing & Promotions</h4><p>Tips, offers, and news from Company Name</p></div><button class="toggle" onclick="this.classList.toggle('on')"></button></div>
+        <div class="toggle-row"><div class="toggle-info"><h4>Email Notifications</h4><p>Receive all the above via email</p></div><button class="toggle on" onclick="this.classList.toggle('on')"></button></div>
+        <div class="toggle-row" style="border-bottom:none"><div class="toggle-info"><h4>SMS Alerts</h4><p>Receive critical alerts via SMS to your phone</p></div><button class="toggle on" onclick="this.classList.toggle('on')"></button></div>
+      </div>
+    </div>
+  </div>
+</main>`;
+</script>
+</body>
+</html>

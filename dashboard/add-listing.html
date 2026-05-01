@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add New Listing — Company Name</title>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<div class="app" id="app"></div>
+<script src="shared.js"></script>
+<script>
+document.getElementById('app').innerHTML = renderSidebar('add-listing') + `<main class="main">
+  ${renderTopbar('Add New Listing')}
+  <div class="page-content">
+    <div class="page-header">
+      <div><h2>Add New Listing</h2><p>Fill in the details below to publish your property on Company Name</p></div>
+      <div style="display:flex;gap:10px">
+        <button class="btn-outline">Save Draft</button>
+        <button class="btn-primary">Publish Listing</button>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 300px;gap:24px">
+      <div>
+        <div class="card" style="margin-bottom:20px">
+          <div class="form-section-title"><span class="fsn">1</span> Basic Information</div>
+          <div class="form-grid">
+            <div class="form-group full"><label>Property Title</label><input type="text" placeholder="e.g. Luxury 4-Bedroom Detached Duplex with BQ"></div>
+            <div class="form-group"><label>Listing Type</label><select><option>For Sale</option><option>For Rent</option><option>Short Let</option><option>Commercial Lease</option></select></div>
+            <div class="form-group"><label>Property Type</label><select><option>Detached Duplex</option><option>Semi-Detached</option><option>Apartment / Flat</option><option>Bungalow</option><option>Terrace House</option><option>Land</option><option>Office Space</option><option>Shop / Warehouse</option></select></div>
+            <div class="form-group"><label>Price (₦)</label><input type="text" placeholder="e.g. 185000000"></div>
+            <div class="form-group"><label>Negotiable?</label><select><option>Yes</option><option>No</option><option>Slightly</option></select></div>
+            <div class="form-group full"><label>Description</label><textarea placeholder="Describe the property in detail — features, finishes, neighbourhood, access roads, utilities..."></textarea></div>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:20px">
+          <div class="form-section-title"><span class="fsn">2</span> Location</div>
+          <div class="form-grid col-3">
+            <div class="form-group"><label>State</label><select><option>Abuja FCT</option><option>Lagos</option><option>Rivers</option><option>Kano</option><option>Ogun</option><option>Delta</option></select></div>
+            <div class="form-group"><label>City / Area</label><input type="text" placeholder="e.g. Maitama"></div>
+            <div class="form-group"><label>Street Address</label><input type="text" placeholder="e.g. 12 Alhaji Musa Crescent"></div>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:20px">
+          <div class="form-section-title"><span class="fsn">3</span> Property Details</div>
+          <div class="form-grid col-3">
+            <div class="form-group"><label>Bedrooms</label><select><option>Studio</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div>
+            <div class="form-group"><label>Bathrooms</label><select><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div>
+            <div class="form-group"><label>Toilets</label><select><option>1</option><option>2</option><option>3</option><option>4+</option></select></div>
+            <div class="form-group"><label>Parking Spaces</label><select><option>None</option><option>1</option><option>2</option><option>3+</option></select></div>
+            <div class="form-group"><label>Floor Area (m²)</label><input type="number" placeholder="e.g. 420"></div>
+            <div class="form-group"><label>Land Size (m²)</label><input type="number" placeholder="e.g. 600"></div>
+            <div class="form-group"><label>Year Built</label><input type="number" placeholder="e.g. 2022"></div>
+            <div class="form-group"><label>Furnishing</label><select><option>Unfurnished</option><option>Semi-furnished</option><option>Fully Furnished</option></select></div>
+            <div class="form-group"><label>Condition</label><select><option>Newly Built</option><option>Excellent</option><option>Good</option><option>Needs Renovation</option></select></div>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:20px">
+          <div class="form-section-title"><span class="fsn">4</span> Amenities & Features</div>
+          <div class="checkbox-grid">
+            <label class="check-item"><input type="checkbox" checked> Swimming Pool</label>
+            <label class="check-item"><input type="checkbox" checked> Generator</label>
+            <label class="check-item"><input type="checkbox"> Gym / Fitness</label>
+            <label class="check-item"><input type="checkbox" checked> Borehole / Water</label>
+            <label class="check-item"><input type="checkbox" checked> Security / CCTV</label>
+            <label class="check-item"><input type="checkbox"> Elevator / Lift</label>
+            <label class="check-item"><input type="checkbox" checked> Boys' Quarters</label>
+            <label class="check-item"><input type="checkbox"> Solar Power</label>
+            <label class="check-item"><input type="checkbox" checked> Air Conditioning</label>
+            <label class="check-item"><input type="checkbox"> Fibre Internet</label>
+            <label class="check-item"><input type="checkbox" checked> Fitted Kitchen</label>
+            <label class="check-item"><input type="checkbox"> Rooftop Terrace</label>
+            <label class="check-item"><input type="checkbox"> Gated Estate</label>
+            <label class="check-item"><input type="checkbox" checked> Tiled Floors</label>
+            <label class="check-item"><input type="checkbox"> Sports Court</label>
+            <label class="check-item"><input type="checkbox"> Balcony</label>
+          </div>
+        </div>
+        <div class="card">
+          <div class="form-section-title"><span class="fsn">5</span> Photos & Media</div>
+          <div class="form-grid">
+            <div class="upload-zone">
+              <div style="font-size:32px;margin-bottom:10px">📷</div>
+              <h4 style="margin-bottom:6px">Upload Property Photos</h4>
+              <p style="font-size:13px;color:var(--text3)">Drag & drop or click to browse · JPG, PNG up to 10MB each · Max 20 photos</p>
+              <button class="btn-outline" style="margin-top:14px;font-size:13px">Choose Files</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <h3 style="font-size:14px;font-weight:500;margin-bottom:14px">Listing Plan</h3>
+          <div style="background:var(--gold-pale2);border:1px solid rgba(200,151,58,0.3);border-radius:10px;padding:14px;margin-bottom:12px">
+            <div style="font-size:12px;font-weight:500;color:var(--gold);margin-bottom:2px">Monthly Plan — Active</div>
+            <div style="font-size:12px;color:var(--text3)">Unlimited listings included · 12 days left</div>
+          </div>
+          <div style="font-size:13px;color:var(--text2);line-height:1.6">This listing will be published immediately after review (usually within 2 hours).</div>
+        </div>
+        <div class="card" style="margin-bottom:16px">
+          <h3 style="font-size:14px;font-weight:500;margin-bottom:14px">Boost Listing</h3>
+          <div style="font-size:13px;color:var(--text3);margin-bottom:12px;line-height:1.6">Get 5× more views with a Featured badge on the homepage and search results.</div>
+          <label class="check-item" style="margin-bottom:10px"><input type="checkbox"> Add Featured Badge — <strong>₦3,000</strong></label>
+          <label class="check-item"><input type="checkbox"> Homepage Spotlight — <strong>₦8,000</strong></label>
+        </div>
+        <div class="card">
+          <h3 style="font-size:14px;font-weight:500;margin-bottom:14px">Listing Duration</h3>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <label class="check-item"><input type="radio" name="dur" checked> 30 Days (included)</label>
+            <label class="check-item"><input type="radio" name="dur"> 60 Days — ₦2,000 extra</label>
+            <label class="check-item"><input type="radio" name="dur"> 90 Days — ₦5,000 extra</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>`;
+</script>
+</body>
+</html>

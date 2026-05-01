@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Invoices — Company Name</title><link rel="stylesheet" href="dashboard.css"></head>
+<body>
+<div class="app" id="app"></div>
+<script src="shared.js"></script>
+<script>
+document.getElementById('app').innerHTML = renderSidebar('invoices') + `<main class="main">
+  ${renderTopbar('Invoices')}
+  <div class="page-content">
+    <div class="page-header"><div><h2>Invoices</h2><p>Billing history and receipts</p></div><button class="btn-outline">Export All</button></div>
+    <div class="card">
+      <div class="card-header"><h3>Invoice History</h3></div>
+      <div class="invoice-row"><div class="inv-icon">🧾</div><div class="inv-info"><div class="inv-title">Monthly Plan — April 2025</div><div class="inv-sub">Apr 1, 2025 · INV-20250401</div></div><div><span class="inv-amount">₦15,000</span><span class="inv-status" style="background:var(--green-bg);color:var(--green)">Paid</span></div><div style="margin-left:10px;display:flex;gap:6px"><button class="act-btn">View</button><button class="act-btn">PDF</button></div></div>
+      <div class="invoice-row"><div class="inv-icon">🧾</div><div class="inv-info"><div class="inv-title">Monthly Plan — March 2025</div><div class="inv-sub">Mar 1, 2025 · INV-20250301</div></div><div><span class="inv-amount">₦15,000</span><span class="inv-status" style="background:var(--green-bg);color:var(--green)">Paid</span></div><div style="margin-left:10px;display:flex;gap:6px"><button class="act-btn">View</button><button class="act-btn">PDF</button></div></div>
+      <div class="invoice-row"><div class="inv-icon">🧾</div><div class="inv-info"><div class="inv-title">Homepage Spotlight — Feb 2025</div><div class="inv-sub">Feb 15, 2025 · INV-20250215</div></div><div><span class="inv-amount">₦8,000</span><span class="inv-status" style="background:var(--green-bg);color:var(--green)">Paid</span></div><div style="margin-left:10px;display:flex;gap:6px"><button class="act-btn">View</button><button class="act-btn">PDF</button></div></div>
+      <div class="invoice-row"><div class="inv-icon">🧾</div><div class="inv-info"><div class="inv-title">Monthly Plan — February 2025</div><div class="inv-sub">Feb 1, 2025 · INV-20250201</div></div><div><span class="inv-amount">₦15,000</span><span class="inv-status" style="background:var(--green-bg);color:var(--green)">Paid</span></div><div style="margin-left:10px;display:flex;gap:6px"><button class="act-btn">View</button><button class="act-btn">PDF</button></div></div>
+      <div class="invoice-row"><div class="inv-icon">🧾</div><div class="inv-info"><div class="inv-title">Pay Per Listing — Gwarimpa Property</div><div class="inv-sub">Jan 10, 2025 · INV-20250110</div></div><div><span class="inv-amount">₦5,000</span><span class="inv-status" style="background:var(--green-bg);color:var(--green)">Paid</span></div><div style="margin-left:10px;display:flex;gap:6px"><button class="act-btn">View</button><button class="act-btn">PDF</button></div></div>
+    </div>
+  </div>
+</main>`;
+</script>
+</body>
+</html>

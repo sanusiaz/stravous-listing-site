@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Notifications — Company Name</title><link rel="stylesheet" href="dashboard.css"></head>
+<body>
+<div class="app" id="app"></div>
+<script src="shared.js"></script>
+<script>
+document.getElementById('app').innerHTML = renderSidebar('notifications') + `<main class="main">
+  ${renderTopbar('Notifications')}
+  <div class="page-content">
+    <div class="page-header"><div><h2>Notifications</h2><p>3 unread</p></div><button class="btn-outline">Mark All as Read</button></div>
+    <div class="card">
+      <div class="notif-row unread"><div class="notif-icon" style="background:var(--blue-bg)">💬</div><div class="notif-body"><div class="notif-title">New message from Blessing Eze</div><div class="notif-text">Regarding your 4-Bed Duplex in Maitama — "Can we schedule an inspection this weekend?"</div><div class="notif-time">2 hours ago</div></div><div class="notif-dot"></div></div>
+      <div class="notif-row unread"><div class="notif-icon" style="background:var(--gold-pale2)">📅</div><div class="notif-body"><div class="notif-title">Inspection confirmed</div><div class="notif-text">Inspection for 4-Bed Duplex confirmed for Saturday, April 12 at 11:00 AM with Blessing Eze</div><div class="notif-time">5 hours ago</div></div><div class="notif-dot"></div></div>
+      <div class="notif-row unread"><div class="notif-icon" style="background:var(--green-bg)">✅</div><div class="notif-body"><div class="notif-title">Listing approved</div><div class="notif-text">Your Office Space listing in CBD Abuja has been reviewed and approved. It is now live on Company Name.</div><div class="notif-time">Yesterday at 3:45 PM</div></div><div class="notif-dot"></div></div>
+      <div class="notif-row"><div class="notif-icon" style="background:var(--red-bg)">❤️</div><div class="notif-body"><div class="notif-title">Your listing was saved</div><div class="notif-text">4 users saved your Wuse 2 Apartment today — high interest!</div><div class="notif-time">Yesterday at 11:20 AM</div></div></div>
+      <div class="notif-row"><div class="notif-icon" style="background:var(--amber-bg)">⭐</div><div class="notif-body"><div class="notif-title">Plan renewal reminder</div><div class="notif-text">Your Monthly Plan expires in 12 days on April 23, 2025. Renew to keep your listings active.</div><div class="notif-time">2 days ago</div></div></div>
+      <div class="notif-row"><div class="notif-icon" style="background:var(--blue-bg)">👁</div><div class="notif-body"><div class="notif-title">Listing milestone</div><div class="notif-text">Your Maitama Duplex has reached 800+ views! Consider boosting it to get even more inquiries.</div><div class="notif-time">3 days ago</div></div></div>
+      <div class="notif-row"><div class="notif-icon" style="background:var(--green-bg)">🎉</div><div class="notif-body"><div class="notif-title">Deal closed — Congratulations!</div><div class="notif-text">Your 2-Bed Bungalow in Gwarimpa has been marked as sold. Great job!</div><div class="notif-time">Jan 15, 2025</div></div></div>
+    </div>
+  </div>
+</main>`;
+</script>
+</body>
+</html>

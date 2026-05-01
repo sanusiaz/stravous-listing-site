@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Saved Listings — Company Name</title><link rel="stylesheet" href="dashboard.css"></head>
+<body>
+<div class="app" id="app"></div>
+<script src="shared.js"></script>
+<script>
+document.getElementById('app').innerHTML = renderSidebar('saved') + `<main class="main">
+  ${renderTopbar('Saved Listings')}
+  <div class="page-content">
+    <div class="page-header"><div><h2>Saved Listings</h2><p>6 properties saved for reference</p></div></div>
+    <div class="saved-grid">
+      <div class="saved-card"><div class="saved-img" style="background:linear-gradient(135deg,#1a3a2a,#2a5a3a)"><span>🏢</span><div class="saved-remove">✕</div></div><div class="saved-body"><div class="saved-price">₦3,500,000/yr</div><div class="saved-title">Modern 3-Bed Apartment</div><div class="saved-loc">📍 Lekki Phase 1, Lagos</div><div style="margin-top:10px;display:flex;gap:8px"><button class="act-btn primary" style="flex:1">View</button><button class="act-btn" style="flex:1">Contact</button></div></div></div>
+      <div class="saved-card"><div class="saved-img" style="background:linear-gradient(135deg,#2a1a3a,#4a2a6a)"><span>🏠</span><div class="saved-remove">✕</div></div><div class="saved-body"><div class="saved-price">₦320,000,000</div><div class="saved-title">5-Bed Mansion with Pool</div><div class="saved-loc">📍 Asokoro, Abuja FCT</div><div style="margin-top:10px;display:flex;gap:8px"><button class="act-btn primary" style="flex:1">View</button><button class="act-btn" style="flex:1">Contact</button></div></div></div>
+      <div class="saved-card"><div class="saved-img" style="background:linear-gradient(135deg,#1a2a3a,#2a3a5a)"><span>🌿</span><div class="saved-remove">✕</div></div><div class="saved-body"><div class="saved-price">₦28,000,000</div><div class="saved-title">1,000sqm Land Plot</div><div class="saved-loc">📍 Karsana North, Abuja</div><div style="margin-top:10px;display:flex;gap:8px"><button class="act-btn primary" style="flex:1">View</button><button class="act-btn" style="flex:1">Contact</button></div></div></div>
+      <div class="saved-card"><div class="saved-img" style="background:linear-gradient(135deg,#3a1a1a,#5a2a2a)"><span>🏘️</span><div class="saved-remove">✕</div></div><div class="saved-body"><div class="saved-price">₦2,800,000/yr</div><div class="saved-title">2-Bed Serviced Flat</div><div class="saved-loc">📍 Ikeja GRA, Lagos</div><div style="margin-top:10px;display:flex;gap:8px"><button class="act-btn primary" style="flex:1">View</button><button class="act-btn" style="flex:1">Contact</button></div></div></div>
+      <div class="saved-card"><div class="saved-img" style="background:linear-gradient(135deg,#1a3a3a,#2a5a4a)"><span>🏗️</span><div class="saved-remove">✕</div></div><div class="saved-body"><div class="saved-price">₦75,000,000</div><div class="saved-title">Commercial Plaza</div><div class="saved-loc">📍 Wuse 2, Abuja FCT</div><div style="margin-top:10px;display:flex;gap:8px"><button class="act-btn primary" style="flex:1">View</button><button class="act-btn" style="flex:1">Contact</button></div></div></div>
+      <div class="saved-card"><div class="saved-img" style="background:linear-gradient(135deg,#2a2a1a,#4a4a1a)"><span>🏡</span><div class="saved-remove">✕</div></div><div class="saved-body"><div class="saved-price">₦55,000,000</div><div class="saved-title">Terrace House, Jabi</div><div class="saved-loc">📍 Jabi, Abuja FCT</div><div style="margin-top:10px;display:flex;gap:8px"><button class="act-btn primary" style="flex:1">View</button><button class="act-btn" style="flex:1">Contact</button></div></div></div>
+    </div>
+  </div>
+</main>`;
+</script>
+</body>
+</html>

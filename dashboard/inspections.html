@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Inspections — Company Name</title><link rel="stylesheet" href="dashboard.css"></head>
+<body>
+<div class="app" id="app"></div>
+<script src="shared.js"></script>
+<script>
+document.getElementById('app').innerHTML = renderSidebar('inspections') + `<main class="main">
+  ${renderTopbar('Inspections')}
+  <div class="page-content">
+    <div class="page-header"><div><h2>Inspections</h2><p>3 upcoming · 8 completed</p></div><button class="btn-primary">+ Schedule New</button></div>
+    <h3 style="font-size:14px;font-weight:500;margin-bottom:14px;color:var(--text2)">Upcoming</h3>
+    <div class="inspection-card">
+      <div class="insp-date"><div class="id-day">12</div><div class="id-month">APR</div></div>
+      <div class="insp-info"><h4>4-Bed Detached Duplex, Maitama</h4><p>🕐 Saturday, April 12, 2025 at 11:00 AM · With Blessing Eze</p><p style="margin-top:4px">📍 Maitama District, Abuja FCT</p></div>
+      <div class="insp-actions"><button class="btn-primary" style="padding:7px 14px;font-size:12px">Confirm</button><button class="btn-outline" style="font-size:12px">Reschedule</button><button class="btn-danger" style="font-size:12px">Cancel</button></div>
+    </div>
+    <div class="inspection-card">
+      <div class="insp-date" style="background:linear-gradient(135deg,#1a3a5a,#2a4a6a)"><div class="id-day">15</div><div class="id-month">APR</div></div>
+      <div class="insp-info"><h4>3-Bed Apartment, Wuse 2</h4><p>🕐 Tuesday, April 15, 2025 at 2:00 PM · With Kunle Adeyemi</p><p style="margin-top:4px">📍 Wuse 2, Abuja FCT</p></div>
+      <div class="insp-actions"><button class="btn-primary" style="padding:7px 14px;font-size:12px">Confirm</button><button class="btn-outline" style="font-size:12px">Reschedule</button><button class="btn-danger" style="font-size:12px">Cancel</button></div>
+    </div>
+    <div class="inspection-card">
+      <div class="insp-date" style="background:linear-gradient(135deg,#2a1a3a,#4a2a5a)"><div class="id-day">18</div><div class="id-month">APR</div></div>
+      <div class="insp-info"><h4>Land Plot, Karsana North</h4><p>🕐 Friday, April 18, 2025 at 10:00 AM · With Musa Umar</p><p style="margin-top:4px">📍 Karsana North, Abuja FCT</p></div>
+      <div class="insp-actions"><button class="btn-outline" style="font-size:12px">Reschedule</button><button class="btn-danger" style="font-size:12px">Cancel</button></div>
+    </div>
+    <h3 style="font-size:14px;font-weight:500;margin:24px 0 14px;color:var(--text2)">Completed</h3>
+    <div class="card">
+      <div class="listing-row"><div class="listing-thumb">🏙️</div><div class="listing-info"><div class="li-title">4-Bed Duplex, Maitama</div><div class="li-sub">Apr 5, 2025 · Fatima Ibrahim · Interested buyer</div></div><div><span class="status-pill sp-active">Completed</span></div></div>
+      <div class="listing-row"><div class="listing-thumb">🏢</div><div class="listing-info"><div class="li-title">3-Bed Apartment, Wuse 2</div><div class="li-sub">Mar 28, 2025 · Chidi Okafor · Decided against</div></div><div><span class="status-pill sp-expired">No Deal</span></div></div>
+      <div class="listing-row"><div class="listing-thumb">🏘️</div><div class="listing-info"><div class="li-title">2-Bed Bungalow, Gwarimpa</div><div class="li-sub">Jan 15, 2025 · Amaka Nwosu · Property sold</div></div><div><span class="status-pill sp-sold">Deal Closed</span></div></div>
+    </div>
+  </div>
+</main>`;
+</script>
+</body>
+</html>
